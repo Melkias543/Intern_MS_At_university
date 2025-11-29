@@ -7,11 +7,99 @@ generator client {
   provider = "prisma-client-js"
 }
 
+enum Role {
+  STUDENT
+  ADVISOR
+  ADMIN
+}
 
 model User {
-  id    Int    @id @default(autoincrement())
-  name  String
-  email String @unique
-  department String 
+  id         Int      @id @default(autoincrement())
+  full_name       String
+  email      String   @unique
+  password   String
+  role       Role
+  timestamps DateTime @default(now()) @updatedAt
 
+  students      Student[]
+  advisors      Advisor[]
+ sentMessages     Message[]   @relation("SentMessages")
+  receivedMessages Message[]   @relation("ReceivedMessages") 
+   announcements Announcement[]
+  admins       Admin[]
+}
+
+model Student {
+  id         Int       @id @default(autoincrement())
+  user       User      @relation(fields: [userId], references: [id])
+  userId     Int
+  studentId  String    @unique
+  department String
+  year       Int
+  phone      String
+  timestamps DateTime  @default(now()) @updatedAt
+  advisors   Advisor[]
+}
+
+model Advisor {
+  id                Int       @id @default(autoincrement())
+  user              User      @relation(fields: [userId], references: [id])
+  userId            Int
+  assingned_to_Stud Int
+  phone             String
+  timestamps        DateTime  @default(now()) @updatedAt
+  student           Student   @relation(fields: [assingned_to_Stud], references: [id])
+}
+
+model Project {
+  id                   Int                  @id @default(autoincrement())
+  title                String
+  description          String
+  startDate            DateTime
+  endDate              DateTime
+  companyAdvisor       String
+  companyAdvisorId     Int
+  timestamps           DateTime             @default(now()) @updatedAt
+  internshipProgresses InternshipProgress[]
+}
+
+enum status {
+  NOT_STARTED
+  IN_PROGRESS
+  COMPLETED
+}
+
+model InternshipProgress {
+  id        Int      @id @default(autoincrement())
+  project   Project  @relation(fields: [projectId], references: [id])
+  projectId Int
+  status    status
+  updatedAt DateTime @default(now()) @updatedAt
+}
+
+model Message {
+  id         Int       @id @default(autoincrement())
+  sender     User      @relation("SentMessages", fields: [senderId], references: [id])
+  senderId   Int
+  receiver   User      @relation("ReceivedMessages", fields: [receiverId], references: [id])
+  receiverId Int
+  content    String
+  sentAt     DateTime  @default(now())
+  readAt     DateTime?
+}
+
+model Announcement {
+  id         Int      @id @default(autoincrement())
+  title      String
+  content    String
+  postedBy   User     @relation(fields: [postedById], references: [id])
+  postedById Int
+  timestamps DateTime @default(now()) @updatedAt
+}
+
+model Admin {
+  id         Int      @id @default(autoincrement())
+  user       User     @relation(fields: [userId], references: [id])
+  userId     Int
+  timestamps DateTime @default(now()) @updatedAt
 }

@@ -1,0 +1,126 @@
+1. Users
+
+id (PK, UUID)
+
+name (VARCHAR)
+
+email (VARCHAR)
+
+password (VARCHAR)
+
+role (ENUM: 'student', 'advisor', 'admin')
+
+created_at (TIMESTAMP)
+
+updated_at (TIMESTAMP)
+
+2. Students
+
+id (PK, FK → Users.id)
+
+student_Id (VARCHAR)
+
+department (VARCHAR)
+
+year (INT)
+
+phone (VARCHAR)
+university_advisor_id
+
+3. Advisors
+
+id (PK, FK → Users.id)
+
+department (VARCHAR)
+
+phone (VARCHAR)
+
+phone numbetr (VARCHAR)
+
+asigned_to_student (INT)
+
+4. Companies
+
+id (PK)
+
+name (VARCHAR)
+
+field (VARCHAR)
+
+address (VARCHAR)
+
+contact_person (VARCHAR)
+
+email (VARCHAR)
+
+phone (VARCHAR)
+
+5. Projects
+
+id (PK)
+
+company_id (FK → Companies.id)
+
+title (VARCHAR)
+
+description (TEXT)
+
+field (VARCHAR)
+
+start_date (DATE)
+
+end_date (DATE)
+
+company_advisor_id (FK → Advisors.id)
+
+6. InternshipProgress
+
+id (PK)
+
+student_id (FK → Students.id)
+
+project_id (FK → Projects.id)
+
+company_id (FK → Companies.id)
+
+start_date (DATE)
+
+end_date (DATE)
+
+status (ENUM: 'ongoing', 'completed', 'pending')
+
+7. Reports
+
+id (PK)
+
+assignment_id (FK → InternshipAssignments.id)
+
+title (VARCHAR)
+
+content (TEXT)
+
+progress (INT)
+
+submitted_at (TIMESTAMP)
+
+feedback (TEXT)
+
+8. Communication
+
+id (PK)
+
+sender_id (FK → Users.id)
+
+receiver_id (FK → Users.id)
+
+message (TEXT)
+
+sent_at (TIMESTAMP)
+
+read_at (TIMESTAMP)
+
+8.announcements
+id (PK)
+title (VARCHAR)
+content (TEXT)
+posted_by (FK → Users.id) 
